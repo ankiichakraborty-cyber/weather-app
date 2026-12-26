@@ -1,130 +1,37 @@
-# weather-app
+# Weather Dashboard
 
-# 🌤 Weather Forecast Application
+A weather app in plain HTML, CSS and JavaScript. Search for any city, or use your location, to see the weather, air quality, sun and moon.
 
-## 📌 Project Overview
+**[Try it live](https://ankitachakraborty.in/apps/weather/)**
 
-This project is a **Weather Forecast Application** developed using **HTML, Tailwind CSS, and JavaScript**.
-It allows users to search for real-time weather data of any city and also fetch weather information based on their current location.
+## What it shows
 
-The application provides a clean, responsive, and user-friendly interface with dynamic data fetched from the OpenWeather API.
+- Current weather, the next 24 hours and a 10-day forecast
+- UV index, feels-like temperature, rain and snow, visibility, humidity and dew point
+- Pressure and its 3-hour trend, wind speed, direction and gusts, and an optional wind map
+- Today's high compared with the average for this week over the last 10 years
+- Air quality, on India's scale for places in India and the US scale elsewhere
+- Sunrise and sunset, moon phase, and the next moonrise or moonset
+- City suggestions as you type, recent cities, and a °C / °F switch
 
----
+## Run it
 
-## 🚀 Features
+Open `weather-app/index.html` in a browser. There is nothing to install and no API key.
 
-### 🔍 Search Weather by City
+## How it works
 
-Users can enter any city name to get:
+- `script.js` asks [Open-Meteo](https://open-meteo.com/) for the forecast, air quality and past temperatures at the same time where it can. If air quality or past averages fail, the rest of the page still works.
+- Dials, moon and sun path are drawn as SVG.
+- Place names from the search are added as text, never as HTML.
+- Recent cities and the temperature unit are kept in the browser with `localStorage`.
 
-* Current temperature
-* Humidity
-* Wind speed
+## Good to know
 
-### 📍 Current Location Weather
+- India's official AQI uses up to eight pollutants. This app estimates it from the 24-hour averages of PM2.5 and PM10 only, so it can differ from the official figure.
+- Forecasts can be wrong. Check official warnings in bad weather.
 
-* Fetches weather based on user’s geolocation
-* Uses browser location permissions
+## Credit
 
-### 🕓 Recently Searched Cities
+Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), air quality from CAMS, moon calculations by [SunCalc](https://github.com/mourner/suncalc), wind map by [Windy.com](https://www.windy.com/).
 
-* Stores searched cities using **localStorage**
-* Displays them in a dropdown for quick access
-
-### 📅 5-Day Forecast
-
-* Shows upcoming weather conditions
-* Displays:
-
-  * Date
-  * Temperature
-  * Humidity
-
-### ⚠️ Error Handling
-
-* Displays proper error messages for:
-
-  * Invalid city name
-  * Empty input
-  * API errors
-
-### 📱 Responsive Design
-
-* Fully responsive across:
-
-  * Mobile devices
-  * Tablets
-  * Desktop screens
-
----
-
-## 🛠️ Technologies Used
-
-* **HTML5** – Structure of the application
-* **Tailwind CSS** – Styling and responsive UI
-* **JavaScript (ES6)** – Logic and API handling
-* **OpenWeather API** – Weather data provider
-
----
-
-## 🔑 API Setup Instructions
-
-1. Go to: https://openweathermap.org/api
-2. Sign up and log in
-3. Navigate to **My API Keys**
-4. Copy your API key
-5. Replace the following line in `script.js`:
-
-```javascript
-const apiKey = "YOUR_API_KEY";
-```
-
----
-
-## 📂 Project Structure
-
-```
-weather-app/
-│
-├── index.html
-├── script.js
-└── README.md
-```
-
----
-
-## ▶️ How to Run the Project
-
-1. Download or clone the repository
-2. Open the folder in **VS Code**
-3. Open `index.html` using Live Server or browser
-4. Enter a city name and click **Search**
-
----
-
-## ⚠️ Notes
-
-* API key activation may take **10–30 minutes** after creation
-* Ensure internet connection is active
-* Location access must be allowed for geolocation feature
-
----
-
-## 🎯 Future Improvements
-
-* Temperature unit toggle (°C / °F)
-* Weather icons and animations
-* Dynamic background based on weather
-* Improved UI with transitions
-
----
-
-## 👨‍💻 Author
-
-**Ankita Chakraborty**
-
----
-
-## 📌 Conclusion
-
-This project demonstrates practical implementation
+Made by Ankita Chakraborty
